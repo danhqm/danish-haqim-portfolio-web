@@ -1,0 +1,7 @@
+.env*
+.git/
+.vercel/
+dist/
+__pycache__/
+preview.py
+Start preview.cmd
