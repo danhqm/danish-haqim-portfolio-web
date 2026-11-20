@@ -520,9 +520,9 @@ function renderProjectPages() {
                         </p>
                         <div class="project-details">
                             <p>${data.category}</p><p>${data.summary}</p>
-                            <a class="under" href="${data.repo}">GitHub repository ↗</a>
-                            ${data.live ? `<a class="under" href="${data.live.href}">${data.live.label} ↗</a>` : ""}
-                            ${data.video ? `<a class="under" href="${data.video}">Watch demo ↗</a>` : ""}
+                            <a class="under" href="${data.repo}">GitHub repository&nbsp;<img class="external-arrow" src="/assets/icons/arrow-up.svg" alt=""></a>
+                            ${data.live ? `<a class="under" href="${data.live.href}">${data.live.label}&nbsp;<img class="external-arrow" src="/assets/icons/arrow-up.svg" alt=""></a>` : ""}
+                            ${data.video ? `<a class="under" href="${data.video}">Watch demo&nbsp;<img class="external-arrow" src="/assets/icons/arrow-up.svg" alt=""></a>` : ""}
                         </div>
                     </div>
 				</div>

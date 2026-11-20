@@ -1686,3 +1686,4 @@ img.art-safespend { object-fit: contain; background: #edf1ef; padding: 7%; }
 
 }
 
+.external-arrow { display: inline-block; width: .68em; height: .68em; vertical-align: .1em; }
