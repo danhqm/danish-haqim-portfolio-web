@@ -1,0 +1,4 @@
+.vercel/
+dist/
+__pycache__/
+.env*

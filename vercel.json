@@ -1,0 +1,15 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "",
+  "buildCommand": "mkdir -p dist && cp -R index.html main.css main.js assets data dist/",
+  "outputDirectory": "dist",
+  "redirects": [
+    { "source": "/awards", "destination": "/about", "permanent": false }
+  ],
+  "rewrites": [
+    { "source": "/work", "destination": "/index.html" },
+    { "source": "/about", "destination": "/index.html" },
+    { "source": "/project", "destination": "/index.html" }
+  ]
+}

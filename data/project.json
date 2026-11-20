@@ -1,0 +1,153 @@
+[
+  {
+    "id": "safespend",
+    "title": "SafeSpend",
+    "repo": "https://github.com/danhqm/SafeSpend",
+    "cover": "assets/safespend-icon.png",
+    "category": "MOBILE APP / PERSONAL FINANCE",
+    "summary": "Turn receipts into spending records you can trust.",
+    "stack": "React Native · Expo · Supabase · OpenAI API · Vercel Functions",
+    "video": "https://github.com/user-attachments/assets/10ab0068-f0e1-4ee0-8354-e047f4ead23c",
+    "sections": [
+      {
+        "title": "The challenge",
+        "text": "Entering every purchase by hand makes it hard to keep a budget current. A receipt scan can save that work, but an incorrect amount or a duplicate can distort the budget. SafeSpend brings everyday expense tracking, monthly budgets, savings goals and Malaysian tax-relief records into one mobile app."
+      },
+      {
+        "title": "From receipt to ledger",
+        "text": "The Expo app sends an authenticated request to a Vercel Function, which runs receipt recognition with OpenAI. The result starts as a draft. Users review the merchant, date, amount and category before confirming the transaction. Dashboards and reports read from the confirmed ledger using the purchase date. A receipt can also support a tax-relief claim without posting a second expense."
+      },
+      {
+        "title": "The engineering decisions",
+        "text": "SafeSpend reuses the receipt record when the same image is uploaded again and flags similar purchases for review. Supabase row-level policies scope financial records to their owners, and short-lived signed URLs let users reopen their original receipt images. For spending insights, the backend calculates the totals from confirmed entries and sends aggregate patterns to Fin, the in-app assistant."
+      }
+    ]
+  },
+  {
+    "id": "ops-copilot",
+    "title": "Ops Copilot",
+    "repo": "https://github.com/danhqm/Opscopilot",
+    "cover": "assets/projects/ops-copilot.webp",
+    "category": "WEB APP / AI WORKFLOWS",
+    "summary": "Ask questions about private documents and trace what an AI workflow did.",
+    "stack": "Next.js · Express · FastAPI · MySQL · Redis · ChromaDB · OpenAI Agents SDK · MCP",
+    "video": "https://github.com/user-attachments/assets/a674e421-70e9-4f23-8ad4-743f0c997486",
+    "sections": [
+      {
+        "title": "The challenge",
+        "text": "An operations team needs to know which document supports an answer and what happened when an automated task ran. Ops Copilot combines a private knowledge library, a chat interface with citations, and a workflow builder with a history for every run."
+      },
+      {
+        "title": "From upload to cited answer",
+        "text": "Uploads go into a BullMQ queue. A Python ingestion service extracts and splits the text, then stores embeddings and source metadata in ChromaDB collections scoped to each user. The FastAPI agent retrieves relevant passages and streams its answer back to the Next.js interface through Express. MySQL records the conversation, citations and tool activity."
+      },
+      {
+        "title": "The engineering decisions",
+        "text": "Workflows can run manually or on a UTC schedule. They execute ordered steps and keep a per-step record of status, output and errors. Tools exposed through MCP have fixed schemas. For example, the database tool accepts predefined reports with validated inputs. Workflow schedules live in MySQL, so the worker can restore them when Redis is recreated."
+      }
+    ]
+  },
+  {
+    "id": "tsuyo",
+    "title": "Tsuyo",
+    "repo": "https://github.com/danhqm/Tsuyo",
+    "cover": "assets/projects/tsuyo.webp",
+    "category": "E-COMMERCE / GYMWEAR",
+    "summary": "A Malaysian gymwear storefront with a connected catalog, shopping bag and checkout.",
+    "stack": "React · Vite · GSAP · Lenis · Supabase · Stripe · Vercel",
+    "video": "https://github.com/user-attachments/assets/e8f96039-900b-4584-85b4-2c1c6734907a",
+    "live": {
+      "label": "Open live storefront",
+      "href": "https://tsuyo.vercel.app/"
+    },
+    "sections": [
+      {
+        "title": "The challenge",
+        "text": "A gymwear store needs a consistent shopping experience across the product pages, bag and checkout, plus tools for staff to manage products and orders. Tsuyo pairs a React storefront with shopping in MYR, customer accounts and a protected administration area for stock, promotions, delivery and orders."
+      },
+      {
+        "title": "From product discovery to checkout",
+        "text": "GSAP ScrollTrigger and Lenis support the storefront’s browsing experience. Guests can keep a bag and wishlist in the browser, while signed-in customers can save them to their account. At checkout, the backend calculates prices, discounts and delivery from the store’s own records. The order keeps a snapshot of its line items and delivery address."
+      },
+      {
+        "title": "The engineering decisions",
+        "text": "The checkout reserves stock by size variant in a single database transaction. A verified Stripe webhook records payment and consumes the reservation once, even if Stripe delivers the event again. The Vercel storefront is available as a preview, with sandbox checkout for sample bags while the real catalog and delivery rates are prepared."
+      }
+    ]
+  },
+  {
+    "id": "gather",
+    "title": "Gather",
+    "repo": "https://github.com/danhqm/Gather",
+    "cover": "assets/projects/gather.jpg",
+    "category": "WEB APP / EVENT TICKETING",
+    "summary": "Discover local events, book tickets and check attendees in at the door.",
+    "stack": "React · TypeScript · ASP.NET Core · PostgreSQL · Stripe · Docker · AWS",
+    "video": "https://github.com/user-attachments/assets/633d22fa-cd6d-4c65-a88b-8cc1c8bd7da2",
+    "sections": [
+      {
+        "title": "The challenge",
+        "text": "Event discovery, booking and admission share the same capacity and ticket records. Gather connects those workflows for public events in Kuala Lumpur and George Town. Attendees can filter by city, date, category and price. Organisers can manage drafts, publish listings and check tickets at the door using a camera or a manual code."
+      },
+      {
+        "title": "From discovery to admission",
+        "text": "The React catalog calls an ASP.NET Core API backed by PostgreSQL. Signed-in visitors can reserve one to four places, return to an active hold after a refresh and confirm free tickets or use Stripe sandbox checkout in the local demo. Booked tickets appear in the visitor’s account with QR admission codes."
+      },
+      {
+        "title": "The engineering decisions",
+        "text": "The server locks the event row when it changes capacity so simultaneous requests cannot claim the same places. Expired holds stop counting based on server time, and request IDs let a retry return the original booking. The server records each admission and rejects repeat scans. The repository documents a local sandbox checkout and a separate AWS demo verified for free booking and check-in."
+      }
+    ]
+  },
+  {
+    "id": "url-shortener",
+    "title": "URL Shortener",
+    "repo": "https://github.com/danhqm/URL-shortener",
+    "cover": "assets/projects/url-shortener.webp",
+    "category": "WEB APP / LINK ANALYTICS",
+    "summary": "Create short links and see how people use them.",
+    "stack": "React · TypeScript · Express · Redis · Supabase · Recharts",
+    "sections": [
+      {
+        "title": "The challenge",
+        "text": "A short link has two jobs. It needs to redirect quickly, and it needs to give its owner enough information to understand traffic. This project makes the application layers visible through a dashboard for creating links, editing their destinations, disabling links and reviewing click activity."
+      },
+      {
+        "title": "From short code to click report",
+        "text": "Express resolves the short code against Redis, falls back to the stored link on a cache miss and records the click before sending the redirect. Supabase handles authentication and persists the links and analytics. The React dashboard uses TanStack Query and Recharts to show click activity over the last 30 days and the links receiving the most traffic."
+      },
+      {
+        "title": "The engineering decisions",
+        "text": "Updating a link invalidates its Redis entry so a changed or disabled destination takes effect. Redis also applies a shared write limit. The API reports cache hits and misses in a response header, which gives the project a measurable baseline before the planned Cloudflare Worker and edge analytics work."
+      }
+    ]
+  },
+  {
+    "id": "stockroom",
+    "title": "Stockroom",
+    "repo": "https://github.com/danhqm/Stockroom",
+    "cover": "assets/projects/stockroom.jpg",
+    "category": "WEB APP / INVENTORY RECEIVING",
+    "summary": "Match deliveries to purchase orders and record the stock that actually arrives.",
+    "stack": "React · Laravel · MySQL · TiDB Cloud · OpenAI API · Docker",
+    "video": "https://github.com/user-attachments/assets/30f6263c-4daf-4793-9fce-64676144efaa",
+    "live": {
+      "label": "Open live demo",
+      "href": "https://stockroom-khaki.vercel.app/"
+    },
+    "sections": [
+      {
+        "title": "The challenge",
+        "text": "A delivery can arrive short or damaged. Stockroom gives shop staff a way to compare it with the purchase order, record the difference and trace the confirmed inventory movement back to the receipt and the person who handled it."
+      },
+      {
+        "title": "From delivery note to usable stock",
+        "text": "A manager issues an order and staff prepare a draft receipt. An optional AI step can extract fields from a delivery note for review. Staff match those suggestions to the order lines and confirm the physical quantities. In the demo, an order for ten mugs receives six with one damaged, adding five usable mugs and leaving five outstanding."
+      },
+      {
+        "title": "The engineering decisions",
+        "text": "Laravel confirms the receipt and writes the stock movements in one transaction. The server checks the outstanding quantities while holding database locks to keep concurrent receipts consistent. A manager can reverse a confirmed receipt with linked negative movements, preserving the original record. The public demo uses fictional data and a saved extraction."
+      }
+    ]
+  }
+]
