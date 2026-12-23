@@ -471,6 +471,7 @@ function renderProjects() {
 	if (projectGrid) {
 		projects.forEach((project, index) => {
 			projectGrid.insertAdjacentHTML("beforeend", `
+				<article class="work-item">
 				<a class="project-card anchor" href="/project?id=${project.id}">
 					<div class="project-card-box" ${cardBackdrop(project)}>
 						${cover(project)}
@@ -482,6 +483,12 @@ function renderProjects() {
 						<img class="project-card-arrow" src="/assets/icons/arrow-right.svg" alt="">
 					</p>
 				</a>
+				<div class="work-info">
+					<p>${project.overview}</p>
+					<ul>${project.highlights.map((item) => `<li>${item}</li>`).join("")}</ul>
+					<p class="work-stack">${project.stack}</p>
+				</div>
+				</article>
 			`);
 		});
 	}

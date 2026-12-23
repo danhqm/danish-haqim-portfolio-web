@@ -8,6 +8,8 @@
     "summary": "Turn receipts into spending records you can trust.",
     "stack": "React Native · Expo · Supabase · OpenAI API · Vercel Functions",
     "video": "https://github.com/user-attachments/assets/10ab0068-f0e1-4ee0-8354-e047f4ead23c",
+    "overview": "A mobile app for tracking everyday spending, monthly budgets, savings goals and Malaysian tax relief records. Photograph a receipt and OpenAI reads it into a draft. Nothing counts towards your totals until you check the merchant, date, amount and category and confirm it.",
+    "highlights": ["Re-uploading the same image reuses the saved receipt, and similar purchases are flagged for review.", "Fin, the in-app assistant, answers questions from your own records and works through purchase, savings and repayment scenarios.", "Row-level security, private receipt images behind short-lived links and per-user limits on AI requests."],
     "sections": [
       {
         "title": "The challenge",
@@ -32,6 +34,8 @@
     "summary": "Ask questions about private documents and trace what an AI workflow did.",
     "stack": "Next.js · Express · FastAPI · MySQL · Redis · ChromaDB · OpenAI Agents SDK · MCP",
     "video": "https://github.com/user-attachments/assets/a674e421-70e9-4f23-8ad4-743f0c997486",
+    "overview": "A workspace where you upload PDF, DOCX or TXT files, ask questions and get answers that cite their sources. It also runs workflows on demand or on a schedule, and keeps a history of every step.",
+    "highlights": ["Files are processed in a queue and stored in a separate ChromaDB collection for each user.", "A Python MCP server gives the agent four scoped tools: document search, approved database reports, task creation and webhooks.", "Every run records the status, duration, output and errors of each step."],
     "sections": [
       {
         "title": "The challenge",
@@ -60,6 +64,8 @@
       "label": "Open live storefront",
       "href": "https://tsuyo.vercel.app/"
     },
+    "overview": "A gymwear storefront priced in ringgit, with a saved bag and wishlist, customer accounts, order history, coupons and regional delivery. Staff manage products, stock and orders from a protected admin area. Real payments are switched off; checkout runs in Stripe's sandbox.",
+    "highlights": ["Prices, discounts and delivery fees are calculated on the server from the store's own records.", "Checkout reserves stock by size, and a repeated Stripe notification cannot deduct it twice.", "A public product API and read-only MCP server let AI agents search the catalog without access to customer data."],
     "sections": [
       {
         "title": "The challenge",
@@ -84,6 +90,8 @@
     "summary": "Discover local events, book tickets and check attendees in at the door.",
     "stack": "React · TypeScript · ASP.NET Core · PostgreSQL · Stripe · Docker · AWS",
     "video": "https://github.com/user-attachments/assets/633d22fa-cd6d-4c65-a88b-8cc1c8bd7da2",
+    "overview": "An event platform for finding local events in Kuala Lumpur and George Town, booking one to four places and checking people in with a QR or manual code. Organisers can draft, publish and unpublish their events.",
+    "highlights": ["Database row locks and 35-minute holds prevent overbooking, and a hold survives a page refresh.", "A ticket that has already been admitted is rejected.", "Plain-language search and Stripe sandbox checkout run in the local demo; the AWS demo covers free booking and check-in."],
     "sections": [
       {
         "title": "The challenge",
@@ -107,6 +115,8 @@
     "category": "WEB APP / LINK ANALYTICS",
     "summary": "Create short links and see how people use them.",
     "stack": "React · TypeScript · Express · Redis · Supabase · Recharts",
+    "overview": "Create short links, change where they point or switch them off, and follow their use on a dashboard with 30 days of clicks and your top links.",
+    "highlights": ["Redis caches popular destinations and is cleared when a link changes. A response header shows cache hits and misses.", "Link creation is limited to 10 requests a minute, and clicks are recorded without delaying the redirect.", "Each signed-in user sees only their own links and click data."],
     "sections": [
       {
         "title": "The challenge",
@@ -114,7 +124,7 @@
       },
       {
         "title": "From short code to click report",
-        "text": "Express resolves the short code against Redis, falls back to the stored link on a cache miss and records the click before sending the redirect. Supabase handles authentication and persists the links and analytics. The React dashboard uses TanStack Query and Recharts to show click activity over the last 30 days and the links receiving the most traffic."
+        "text": "Express resolves the short code against Redis, falls back to the stored link on a cache miss, sends the redirect and then records the click. Supabase handles authentication and persists the links and analytics. The React dashboard uses TanStack Query and Recharts to show click activity over the last 30 days and the links receiving the most traffic."
       },
       {
         "title": "The engineering decisions",
@@ -135,6 +145,8 @@
       "label": "Open live demo",
       "href": "https://stockroom-khaki.vercel.app/"
     },
+    "overview": "Helps shop staff check a delivery against its purchase order, record what arrived short or damaged and see what actually went into inventory. Every stock movement links back to the receipt and the person who confirmed it.",
+    "highlights": ["Managers issue orders and can reverse a confirmed receipt. Staff record and confirm deliveries.", "Optional AI reads a photo of a delivery note and suggests values for review. It is disabled in the public demo.", "Database locks and retry-safe drafts stop repeated or simultaneous actions from counting stock twice."],
     "sections": [
       {
         "title": "The challenge",

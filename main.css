@@ -1687,3 +1687,11 @@ img.art-safespend { object-fit: contain; background: #edf1ef; padding: 7%; }
 }
 
 .external-arrow { display: inline-block; width: .68em; height: .68em; vertical-align: .1em; }
+
+.work-grid { column-gap: 2vw; }
+.work-item .project-card { margin-bottom: 0; }
+.work-item { margin-bottom: 5vw; }
+.work-info { display: grid; gap: .8em; max-width: 62ch; margin-top: 1em; font-size: var(--font-size-xs); line-height: 1.5; }
+.work-info ul { margin: 0; padding-left: 1.1em; list-style: disc; }
+.work-stack { opacity: .6; }
+@media (max-width: 768px) { .work-item { margin-bottom: 0; } }
